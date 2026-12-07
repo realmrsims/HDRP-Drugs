@@ -7,30 +7,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Space Grotesk', sans-serif; background-color: #02040a; background-image: radial-gradient(circle at 15% 50%, rgba(254, 255, 127, 0.08), transparent 25%), radial-gradient(circle at 85% 30%, rgba(127, 255, 212, 0.08), transparent 25%); color: #e2e8f0; min-height: 100vh; }
+        body { font-family: 'Space Grotesk', sans-serif; background-color: #0a0304; background-image: radial-gradient(circle at 15% 50%, rgba(239, 68, 68, 0.10), transparent 25%), radial-gradient(circle at 85% 30%, rgba(251, 146, 60, 0.10), transparent 25%); color: #e2e8f0; min-height: 100vh; }
         .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .glass-panel { background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
+        .glass-panel { background: rgba(28, 10, 12, 0.95); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); }
         .glass-input { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); color: white; transition: all 0.2s; }
-        .glass-input:focus { background: rgba(0, 0, 0, 0.8); border-color: rgba(127, 255, 212, 0.5); outline: none; }
+        .glass-input:focus { background: rgba(0, 0, 0, 0.8); border-color: rgba(248, 113, 113, 0.6); outline: none; }
         input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
         input[type="datetime-local"] { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); color: white; transition: all 0.2s; }
-        input[type="datetime-local"]:focus { background: rgba(0, 0, 0, 0.8); border-color: rgba(127, 255, 212, 0.5); outline: none; }
+        input[type="datetime-local"]:focus { background: rgba(0, 0, 0, 0.8); border-color: rgba(248, 113, 113, 0.6); outline: none; }
         input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(1); }
-        select option { background-color: #02040a; color: white; }
+        select option { background-color: #0a0304; color: white; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
         .nav-tab { padding: 10px 24px; border-radius: 10px; font-weight: 600; font-size: 0.9em; cursor: pointer; transition: all 0.2s; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: #94a3b8; }
         .nav-tab:hover { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
-        .nav-tab.active { background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(34, 197, 94, 0.2)); border-color: rgba(74, 222, 128, 0.4); color: #4ade80; box-shadow: 0 0 15px rgba(74, 222, 128, 0.15); }
+        .nav-tab.active { background: linear-gradient(135deg, rgba(248, 113, 113, 0.2), rgba(220, 38, 38, 0.2)); border-color: rgba(248, 113, 113, 0.4); color: #f87171; box-shadow: 0 0 15px rgba(248, 113, 113, 0.15); }
         .section { display: none; }
         .section.active { display: block; }
-        .timer-step { background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 4px solid #4ade80; }
-        .timer-step-title { color: #4ade80; font-weight: bold; margin-bottom: 8px; }
+        .timer-step { background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 4px solid #f87171; }
+        .timer-step-title { color: #f87171; font-weight: bold; margin-bottom: 8px; }
         .timer-step-time { color: #fbbf24; font-size: 1.1em; }
-        .timer-arrow { text-align: center; color: #4ade80; font-size: 1.5em; margin: 10px 0; }
+        .timer-arrow { text-align: center; color: #f87171; font-size: 1.5em; margin: 10px 0; }
         .timer-input-section { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
         .timer-label { color: #e2e8f0; display: block; margin-bottom: 8px; }
         .timer-results { margin-top: 25px; padding: 20px; background: rgba(0, 0, 0, 0.4); border-radius: 12px; display: none; }
@@ -39,11 +39,11 @@
         .timer-result-item:last-child { border-bottom: none; }
         .timer-result-label { color: #94a3b8; }
         .timer-result-value { color: #fbbf24; font-weight: bold; }
-        .timer-harvest-time { color: #4ade80; font-size: 1.3em; text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(74, 222, 128, 0.3); }
-        .timer-total-time { text-align: center; color: #60a5fa; margin-top: 15px; font-size: 0.9em; }
+        .timer-harvest-time { color: #f87171; font-size: 1.3em; text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(248, 113, 113, 0.3); }
+        .timer-total-time { text-align: center; color: #f87171; margin-top: 15px; font-size: 0.9em; }
         .profit-filter { padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8em; cursor: pointer; transition: all 0.2s; background: rgba(100, 116, 139, 0.2); border: 1px solid rgba(100, 116, 139, 0.3); color: #94a3b8; }
         .profit-filter:hover { color: white; }
-        .profit-filter.active { background: rgba(74, 222, 128, 0.2); border: 1px solid rgba(74, 222, 128, 0.3); color: #4ade80; }
+        .profit-filter.active { background: rgba(248, 113, 113, 0.2); border: 1px solid rgba(248, 113, 113, 0.3); color: #f87171; }
         .fade-in { animation: fadeIn 0.3s ease forwards; opacity: 0; }
         @keyframes fadeIn { to { opacity: 1; } }
     </style>
@@ -53,7 +53,7 @@
 
     <div class="glass-panel rounded-2xl p-4 mb-4" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0d9488);display:flex;align-items:center;justify-content:center;font-size:20px;">&#127807;</div>
+            <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:20px;">&#127807;</div>
             <div>
                 <div style="font-weight:700;font-size:1.1em;color:white;">HDRP Drug Directory</div>
                 <div style="font-size:9px;color:#64748b;text-transform:uppercase;letter-spacing:1px;">Calculator Suite</div>
@@ -72,7 +72,7 @@
     <div id="section-home" class="section active">
         <div class="glass-panel rounded-2xl p-6" style="max-width:700px;margin:0 auto;">
             <div style="text-align:center;margin-bottom:24px;">
-                <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#10b981,#0d9488);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px;">&#127807;</div>
+                <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px;">&#127807;</div>
                 <h1 style="font-size:1.8em;font-weight:700;color:white;margin-bottom:4px;">FiveM Weed Tools</h1>
                 <p style="color:#64748b;font-size:0.9em;">GTA V Calculator Suite</p>
             </div>
@@ -99,7 +99,7 @@
                         <span style="font-size:1.2em;">&#128200;</span>
                         <div style="font-weight:700;color:white;">Profitability</div>
                     </div>
-                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Compare all 13 weed strains by profit, ROI, and cost. Filter by tier, sort by different metrics, and adjust seeds planted and weed per grow to see real-time calculations. Ocean Grown's cost is built from its base seeds (10 Blue Dream + 20 Lemon Haze + 10 Northern Lights).</p>
+                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Compare all 13 weed strains by profit, ROI, and cost including seeds, fertilizer (£6,695 per 30) and water (£40 per 10). Filter by tier, sort by different metrics, and adjust seeds planted and weed per grow to see real-time calculations. Ocean Grown's cost is built from its base seeds (10 Blue Dream + 20 Lemon Haze + 10 Northern Lights).</p>
                 </div>
 
                 <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.05);">
@@ -129,7 +129,7 @@
     <div id="section-timer" class="section">
         <div style="max-width:500px;margin:0 auto;">
             <div class="glass-panel rounded-2xl p-6">
-                <h2 style="text-align:center;font-size:1.5em;font-weight:700;color:#4ade80;margin-bottom:4px;">Weed Calculator</h2>
+                <h2 style="text-align:center;font-size:1.5em;font-weight:700;color:#f87171;margin-bottom:4px;">Weed Calculator</h2>
                 <p style="text-align:center;color:#94a3b8;margin-bottom:24px;font-size:0.9em;">Weed Timer</p>
                 <div class="timer-step"><div class="timer-step-title">Step 1: Plant</div><div class="timer-step-time">Duration: 1 hour 20 minutes</div></div>
                 <div class="timer-arrow">&darr;</div>
@@ -139,7 +139,7 @@
                 <div class="timer-input-section">
                     <label class="timer-label" for="plantTime">When did you plant?</label>
                     <input type="datetime-local" id="plantTime" class="glass-input" style="width:100%;padding:12px;border-radius:8px;margin-bottom:16px;">
-                    <button onclick="calculateHarvest()" style="width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#10b981,#0d9488);color:#02040a;font-weight:700;font-size:1em;cursor:pointer;">Calculate Harvest Time</button>
+                    <button onclick="calculateHarvest()" style="width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#0a0304;font-weight:700;font-size:1em;cursor:pointer;">Calculate Harvest Time</button>
                     <div class="timer-results" id="timerResults">
                         <div class="timer-result-item"><span class="timer-result-label">Planting Started:</span><span class="timer-result-value" id="plantTimeDisplay">-</span></div>
                         <div class="timer-result-item"><span class="timer-result-label">Water &amp; Fertilize:</span><span class="timer-result-value" id="waterTimeDisplay">-</span></div>
@@ -164,7 +164,7 @@
                 <label style="display:block;font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;margin-bottom:6px;">Batch Size</label>
                 <input type="number" id="batchSize" value="1" min="1" class="glass-input font-mono" style="width:100%;padding:10px;border-radius:12px;text-align:center;">
             </div>
-            <button onclick="calculateBreeding()" style="padding:10px 32px;border-radius:12px;border:none;background:linear-gradient(135deg,#059669,#0d9488);color:white;font-weight:700;cursor:pointer;">Calculate</button>
+            <button onclick="calculateBreeding()" style="padding:10px 32px;border-radius:12px;border:none;background:linear-gradient(135deg,#dc2626,#991b1b);color:white;font-weight:700;cursor:pointer;">Calculate</button>
         </div>
 
         <div class="glass-panel rounded-xl p-3 mb-4">
@@ -185,13 +185,13 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;">
             <div class="glass-panel rounded-xl p-4">
                 <div style="font-size:9px;color:#64748b;text-transform:uppercase;font-weight:700;letter-spacing:1px;">Best Profit</div>
-                <div id="summaryBestProfit" style="color:#facc15;font-weight:700;font-size:1.2em;font-family:'JetBrains Mono',monospace;margin-top:4px;"></div>
-                <div id="summaryBestProfitVal" style="color:#4ade80;font-family:'JetBrains Mono',monospace;font-size:0.9em;"></div>
+                <div id="summaryBestProfit" style="color:#fbbf24;font-weight:700;font-size:1.2em;font-family:'JetBrains Mono',monospace;margin-top:4px;"></div>
+                <div id="summaryBestProfitVal" style="color:#fbbf24;font-family:'JetBrains Mono',monospace;font-size:0.9em;"></div>
             </div>
             <div class="glass-panel rounded-xl p-4">
                 <div style="font-size:9px;color:#64748b;text-transform:uppercase;font-weight:700;letter-spacing:1px;">Best ROI</div>
-                <div id="summaryBestROI" style="color:#4ade80;font-weight:700;font-size:1.2em;font-family:'JetBrains Mono',monospace;margin-top:4px;"></div>
-                <div id="summaryBestROIVal" style="color:#4ade80;font-family:'JetBrains Mono',monospace;font-size:0.9em;"></div>
+                <div id="summaryBestROI" style="color:#fbbf24;font-weight:700;font-size:1.2em;font-family:'JetBrains Mono',monospace;margin-top:4px;"></div>
+                <div id="summaryBestROIVal" style="color:#fbbf24;font-family:'JetBrains Mono',monospace;font-size:0.9em;"></div>
             </div>
             <div class="glass-panel rounded-xl p-4">
                 <div style="font-size:9px;color:#64748b;text-transform:uppercase;font-weight:700;letter-spacing:1px;">Avoid</div>
@@ -201,7 +201,7 @@
         </div>
 
         <div class="glass-panel rounded-xl p-3 mb-3" style="font-size:10px;color:#94a3b8;">
-            <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Base sell prices</span> &mdash; in-game prices increase and decrease. <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">All seed costs are per 10 seeds.</span>
+            <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Base sell prices</span> &mdash; in-game prices increase and decrease. <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">All seed costs are per 10 seeds.</span><br>Costs include fertilizer (£6,695 per 30) and water (£40 per 10), 1 of each per seed.
         </div>
 
         <div class="glass-panel rounded-xl p-3 mb-4" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -236,10 +236,10 @@
     <div id="section-seedgrab" class="section">
         <div class="glass-panel rounded-2xl p-4 mb-4">
             <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-                <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0d9488);display:flex;align-items:center;justify-content:center;font-size:20px;">&#127793;</div>
+                <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:20px;">&#127793;</div>
                 <div style="flex:1;min-width:220px;">
                     <div style="font-weight:700;color:white;font-size:1.1em;">Seed Grabbing</div>
-                    <div style="font-size:0.85em;color:#94a3b8;line-height:1.5;">You can grab <span style="color:#4ade80;font-weight:700;">10 of each base seed per hour</span> (Northern Lights, Blue Dream, Lemon Haze). Hit <span style="color:#4ade80;font-weight:700;">Grabbed 10</span> when you collect a batch to start the 1 hour cooldown. Need more? Each extra 10 seeds takes another hour.</div>
+                    <div style="font-size:0.85em;color:#94a3b8;line-height:1.5;">You can grab <span style="color:#f87171;font-weight:700;">10 of each base seed per hour</span> (Northern Lights, Blue Dream, Lemon Haze). Hit <span style="color:#f87171;font-weight:700;">Grabbed 10</span> when you collect a batch to start the 1 hour cooldown. Need more? Each extra 10 seeds takes another hour.</div>
                 </div>
             </div>
         </div>
@@ -322,13 +322,13 @@ function initSeedGrab() {
         var html = '';
         SEED_GRAB_STRAINS.forEach(function(name, i) {
             var id = seedGrabId(name);
-            html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(74,222,128,0.2);background:rgba(15,23,42,0.6);animation-delay:' + (i * 0.05) + 's;">';
+            html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(248,113,113,0.2);background:rgba(28,10,12,0.6);animation-delay:' + (i * 0.05) + 's;">';
             html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
             html += '<div style="font-weight:700;color:white;font-size:14px;">' + name + '</div>';
-            html += '<span style="color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">' + SEED_GRAB_LIMIT + ' / hour</span></div>';
+            html += '<span style="color:#f87171;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">' + SEED_GRAB_LIMIT + ' / hour</span></div>';
             html += '<div id="sg-status-' + id + '" style="text-align:center;font-family:monospace;font-size:13px;font-weight:700;padding:12px;border-radius:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);margin-bottom:10px;">Ready to grab ' + SEED_GRAB_LIMIT + ' now</div>';
             html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
-            html += '<button onclick="seedGrabbed(\'' + name + '\')" style="padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,#10b981,#0d9488);color:#02040a;font-weight:700;font-size:0.85em;cursor:pointer;">Grabbed ' + SEED_GRAB_LIMIT + '</button>';
+            html += '<button onclick="seedGrabbed(\'' + name + '\')" style="padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#0a0304;font-weight:700;font-size:0.85em;cursor:pointer;">Grabbed ' + SEED_GRAB_LIMIT + '</button>';
             html += '<button onclick="resetSeedGrab(\'' + name + '\')" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#94a3b8;font-weight:700;font-size:0.85em;cursor:pointer;">Reset</button></div>';
             html += '</div>';
         });
@@ -374,9 +374,9 @@ function renderSeedGrabPlan() {
     if (!rows) rows = '<div style="color:#94a3b8;font-size:12px;">No base seeds needed.</div>';
     var html = '<div style="font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;margin-bottom:8px;">Base seeds needed for ' + qty + ' ' + strain + '</div>';
     html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">' + rows + '</div>';
-    html += '<div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">';
+    html += '<div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">';
     html += '<div><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;font-weight:700;">Full collection time</div><div style="font-size:9px;color:#64748b;">Grabbing 10 of each base seed per hour, all in parallel</div></div>';
-    html += '<div style="text-align:right;"><div style="color:#4ade80;font-family:monospace;font-size:1.3em;font-weight:700;">' + maxHours + 'h</div><div style="font-size:9px;color:#94a3b8;font-family:monospace;">' + totalGrabs + ' grabs total</div></div></div>';
+    html += '<div style="text-align:right;"><div style="color:#fbbf24;font-family:monospace;font-size:1.3em;font-weight:700;">' + maxHours + 'h</div><div style="font-size:9px;color:#94a3b8;font-family:monospace;">' + totalGrabs + ' grabs total</div></div></div>';
     out.innerHTML = html;
 }
 
@@ -388,12 +388,12 @@ function updateSeedGrabTimers() {
         var remaining = last ? (last + SEED_GRAB_COOLDOWN - Date.now()) : 0;
         if (remaining <= 0) {
             el.textContent = 'Ready to grab ' + SEED_GRAB_LIMIT + ' now';
-            el.style.color = '#4ade80';
-            el.style.background = 'rgba(34,197,94,0.1)';
-            el.style.borderColor = 'rgba(34,197,94,0.2)';
+            el.style.color = '#fbbf24';
+            el.style.background = 'rgba(251,191,36,0.1)';
+            el.style.borderColor = 'rgba(251,191,36,0.2)';
         } else {
             el.textContent = 'Next ' + SEED_GRAB_LIMIT + ' in ' + Math.floor(remaining / 3600000) + 'h ' + Math.floor((remaining % 3600000) / 60000) + 'm ' + Math.floor((remaining % 60000) / 1000) + 's';
-            el.style.color = '#fbbf24';
+            el.style.color = '#f87171';
             el.style.background = 'rgba(0,0,0,0.3)';
             el.style.borderColor = 'rgba(255,255,255,0.05)';
         }
@@ -416,7 +416,7 @@ function calculateHarvest() {
 }
 function doCountdown(t) {
     var d = t - new Date();
-    if (d <= 0) { document.getElementById('countdown').innerHTML = '<span style="color:#4ade80">Ready to Harvest!</span>'; return; }
+    if (d <= 0) { document.getElementById('countdown').innerHTML = '<span style="color:#fbbf24">Ready to Harvest!</span>'; return; }
     document.getElementById('countdown').textContent = 'Time remaining: ' + Math.floor(d/3600000) + 'h ' + Math.floor((d%3600000)/60000) + 'm ' + Math.floor((d%60000)/1000) + 's';
 }
 function fmtTime(d) { return d.toLocaleString('en-US', {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}); }
@@ -439,10 +439,10 @@ var database = {
 };
 
 var tierColors2 = {
-    2: { color:'#feff7f', cls:'border-color:rgba(254,255,127,0.3);' },
-    3: { color:'#7fffd4', cls:'border-color:rgba(127,255,212,0.3);' },
-    4: { color:'#ffbf7f', cls:'border-color:rgba(255,191,127,0.3);' },
-    5: { color:'#ff80bf', cls:'border-color:rgba(255,128,191,0.3);' }
+    2: { color:'#fbbf24', cls:'border-color:rgba(251,191,36,0.3);' },
+    3: { color:'#fb923c', cls:'border-color:rgba(251,146,60,0.3);' },
+    4: { color:'#f472b6', cls:'border-color:rgba(244,114,182,0.3);' },
+    5: { color:'#e879f9', cls:'border-color:rgba(232,121,249,0.3);' }
 };
 
 var sel = document.getElementById('targetSeed');
@@ -459,7 +459,7 @@ allStrains.forEach(function(s){
 var invGrid = document.getElementById('inventoryGrid');
 allStrains.forEach(function(s){
     var t = database[s] ? database[s].tier : 1;
-    var tc = t === 1 ? '#60a5fa' : tierColors2[t] ? tierColors2[t].color : '#94a3b8';
+    var tc = t === 1 ? '#f87171' : tierColors2[t] ? tierColors2[t].color : '#94a3b8';
     var div = document.createElement('div');
     div.style.cssText = 'display:flex;align-items:center;gap:6px;background:rgba(0,0,0,0.3);padding:6px 10px;border-radius:8px;border:1px solid rgba(100,116,139,0.2);';
     div.innerHTML = '<span style="font-size:10px;color:'+tc+';font-weight:700;white-space:nowrap;">'+s+'</span><input type="number" id="inv-'+s+'" class="font-mono" style="width:48px;background:transparent;color:white;text-align:center;border:none;border-bottom:1px solid #475569;font-size:12px;padding:4px;" placeholder="0" min="0">';
@@ -509,7 +509,7 @@ function calculateBreeding() {
     Object.keys(needed).forEach(function(n){
         var d = document.createElement('div');
         d.style.cssText = 'display:flex;align-items:center;gap:8px;background:rgba(100,116,139,0.15);padding:8px 14px;border-radius:8px;border:1px solid rgba(100,116,139,0.2);white-space:nowrap;';
-        d.innerHTML = '<span style="color:#cbd5e1;font-weight:500;font-size:13px;">'+n+'</span><span style="color:#93c5fd;font-weight:700;background:rgba(59,130,246,0.2);padding:3px 10px;border-radius:4px;font-size:12px;font-family:monospace;">'+needed[n]+'</span>';
+        d.innerHTML = '<span style="color:#cbd5e1;font-weight:500;font-size:13px;">'+n+'</span><span style="color:#fca5a5;font-weight:700;background:rgba(239,68,68,0.2);padding:3px 10px;border-radius:4px;font-size:12px;font-family:monospace;">'+needed[n]+'</span>';
         baseEl.appendChild(d);
     });
 
@@ -517,18 +517,20 @@ function calculateBreeding() {
     steps.forEach(function(step, i){
         var tc = tierColors2[step.tier] || {color:'#cbd5e1',cls:'border-color:rgba(148,163,184,0.3);'};
         var dna = step.dna.map(function(seq,j){
-            var dc = ['#f472b6','#a78bfa','#22d3ee','#34d399'][j];
+            var dc = ['#f87171','#fb923c','#fbbf24','#f472b6'][j];
             return '<div style="text-align:center;"><div style="font-size:8px;color:#64748b;margin-bottom:2px;">SEQ '+(j+1)+'</div><div style="background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:4px 0;font-size:10px;font-weight:700;font-family:monospace;color:'+dc+';">'+seq+'</div></div>';
         }).join('');
         var card = document.createElement('div');
         card.className = 'fade-in glass-panel';
-        card.style.cssText = 'padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);'+tc.cls+'background:rgba(15,23,42,0.6);animation-delay:'+(i*0.05)+'s;';
-        card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:10px;"><div style="background:rgba(0,0,0,0.4);color:white;font-family:monospace;font-weight:700;font-size:12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">'+step.qty+'</div><div><div style="font-size:9px;color:#64748b;font-weight:700;text-transform:uppercase;">STEP '+( i+1)+'</div><div style="font-weight:700;font-size:14px;color:'+tc.color+';">'+step.name+'</div></div></div><span style="color:'+tc.color+';background:'+tc.color+'10;border:1px solid '+tc.color+'30;font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">Tier '+step.tier+'</span></div><div style="display:flex;justify-content:center;gap:8px;font-size:10px;color:#94a3b8;background:rgba(0,0,0,0.2);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);margin-bottom:8px;"><span style="color:#93c5fd;font-weight:700;">'+step.p1+'</span><span>+</span><span style="color:#93c5fd;font-weight:700;">'+step.p2+'</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">'+dna+'</div>';
+        card.style.cssText = 'padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);'+tc.cls+'background:rgba(28,10,12,0.6);animation-delay:'+(i*0.05)+'s;';
+        card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:10px;"><div style="background:rgba(0,0,0,0.4);color:white;font-family:monospace;font-weight:700;font-size:12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(255,255,255,0.1);">'+step.qty+'</div><div><div style="font-size:9px;color:#64748b;font-weight:700;text-transform:uppercase;">STEP '+( i+1)+'</div><div style="font-weight:700;font-size:14px;color:'+tc.color+';">'+step.name+'</div></div></div><span style="color:'+tc.color+';background:'+tc.color+'10;border:1px solid '+tc.color+'30;font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">Tier '+step.tier+'</span></div><div style="display:flex;justify-content:center;gap:8px;font-size:10px;color:#94a3b8;background:rgba(0,0,0,0.2);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);margin-bottom:8px;"><span style="color:#fca5a5;font-weight:700;">'+step.p1+'</span><span>+</span><span style="color:#fca5a5;font-weight:700;">'+step.p2+'</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">'+dna+'</div>';
         stepsEl.appendChild(card);
     });
 }
 
 var BAGS_PER_SEED = 110;
+var FERTILIZER_PRICE = 6695, FERTILIZER_QTY = 30;
+var WATER_PRICE = 40, WATER_QTY = 10;
 
 var profitData = [
     { name:"Lemon Haze", tier:1, cost:2786, pricePerBag:288, weedPerGrow:180, costNote:"10 Lemon Haze seeds" },
@@ -565,7 +567,10 @@ function renderProfitCards() {
         var bags = Math.round(s.weedPerGrow / 2 * seeds / 10);
         s.bags = bags;
         s.revenue = s.pricePerBag * bags;
-        s.totalCost = Math.round(s.cost * seeds / 10);
+        s.seedCost = Math.round(s.cost * seeds / 10);
+        s.fertCost = Math.round(seeds * FERTILIZER_PRICE / FERTILIZER_QTY);
+        s.waterCost = Math.round(seeds * WATER_PRICE / WATER_QTY);
+        s.totalCost = s.seedCost + s.fertCost + s.waterCost;
         s.profit = s.revenue - s.totalCost;
         s.roi = ((s.profit/s.totalCost)*100).toFixed(1);
     });
@@ -581,31 +586,32 @@ function renderProfitCards() {
     }
 
     var tierStyles = {
-        1: { color:'#60a5fa', border:'border-color:rgba(96,165,250,0.3);' },
-        2: { color:'#feff7f', border:'border-color:rgba(254,255,127,0.3);' },
-        3: { color:'#7fffd4', border:'border-color:rgba(127,255,212,0.3);' },
-        4: { color:'#ffbf7f', border:'border-color:rgba(255,191,127,0.3);' },
-        5: { color:'#ff80bf', border:'border-color:rgba(255,128,191,0.3);' }
+        1: { color:'#f87171', border:'border-color:rgba(248,113,113,0.3);' },
+        2: { color:'#fbbf24', border:'border-color:rgba(251,191,36,0.3);' },
+        3: { color:'#fb923c', border:'border-color:rgba(251,146,60,0.3);' },
+        4: { color:'#f472b6', border:'border-color:rgba(244,114,182,0.3);' },
+        5: { color:'#e879f9', border:'border-color:rgba(232,121,249,0.3);' }
     };
 
     var fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
     var html = '';
     data.forEach(function(s,i){
         var t = tierStyles[s.tier] || tierStyles[1];
-        var pc = s.profit >= 0 ? '#4ade80' : '#f87171';
-        var pb = s.profit >= 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)';
-        var pbb = s.profit >= 0 ? 'border-color:rgba(34,197,94,0.2);' : 'border-color:rgba(239,68,68,0.2);';
+        var pc = s.profit >= 0 ? '#fbbf24' : '#f87171';
+        var pb = s.profit >= 0 ? 'rgba(251,191,36,0.1)' : 'rgba(239,68,68,0.1)';
+        var pbb = s.profit >= 0 ? 'border-color:rgba(251,191,36,0.2);' : 'border-color:rgba(239,68,68,0.2);';
         var ps = s.profit >= 0 ? '+' : '';
-        html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);'+t.border+'background:rgba(15,23,42,0.6);transition:transform 0.2s;">';
+        html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);'+t.border+'background:rgba(28,10,12,0.6);transition:transform 0.2s;">';
         html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">';
         html += '<div><div style="font-weight:700;color:white;font-size:14px;margin-bottom:4px;">'+s.name+'</div>';
         html += '<span style="color:'+t.color+';background:'+t.color+'10;border:1px solid '+t.color+'30;font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">Tier '+s.tier+'</span></div>';
         html += '<div style="text-align:right;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Cost</div><div style="color:#cbd5e1;font-family:monospace;font-size:13px;">£'+fmt.format(s.totalCost)+'</div></div></div>';
-        html += '<div style="font-size:9px;color:#64748b;margin:-6px 0 10px;">Base seeds (per 10): <span style="color:#94a3b8;">'+s.costNote+'</span></div>';
+        html += '<div style="font-size:9px;color:#64748b;margin:-6px 0 4px;">Base seeds (per 10): <span style="color:#94a3b8;">'+s.costNote+'</span></div>';
+        html += '<div style="font-size:9px;color:#64748b;margin:0 0 10px;">Costs: Seeds <span style="color:#94a3b8;">£'+fmt.format(s.seedCost)+'</span> &middot; Fertilizer <span style="color:#94a3b8;">£'+fmt.format(s.fertCost)+'</span> &middot; Water <span style="color:#94a3b8;">£'+fmt.format(s.waterCost)+'</span></div>';
         html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;background:rgba(0,0,0,0.3);border-radius:8px;padding:6px 8px;border:1px solid rgba(255,255,255,0.05);">';
         html += '<div style="font-size:8px;color:#64748b;text-transform:uppercase;white-space:nowrap;">Weed:</div>';
         html += '<input type="number" value="'+s.weedPerGrow+'" min="1" onchange="updateWeed(\''+s.name+'\',this.value)" class="font-mono" style="width:50px;background:transparent;color:white;text-align:center;border:none;border-bottom:1px solid #475569;font-size:12px;padding:2px;">';
-        html += '<div style="font-size:8px;color:#64748b;white-space:nowrap;">→ '+fmt.format(Math.round(s.weedPerGrow*seeds/10))+' weed → <span style="color:#93c5fd;font-weight:700;">'+s.bags+' bags</span></div></div>';
+        html += '<div style="font-size:8px;color:#64748b;white-space:nowrap;">→ '+fmt.format(Math.round(s.weedPerGrow*seeds/10))+' weed → <span style="color:#fca5a5;font-weight:700;">'+s.bags+' bags</span></div></div>';
         html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
         html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Price/Bag</div><div style="color:white;font-family:monospace;font-size:13px;">£'+fmt.format(s.pricePerBag)+'</div></div>';
         html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:13px;">£'+fmt.format(s.revenue)+'</div></div></div>';
@@ -660,13 +666,13 @@ function renderDrugCards() {
     var html = '';
     drugData.forEach(function(d,i){
         var rev = d.price * qty;
-        html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(74,222,128,0.2);background:rgba(15,23,42,0.6);animation-delay:'+(i*0.05)+'s;">';
+        html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(248,113,113,0.2);background:rgba(28,10,12,0.6);animation-delay:'+(i*0.05)+'s;">';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
         html += '<div style="font-weight:700;color:white;font-size:14px;">'+d.name+'</div>';
         html += '<div style="color:#64748b;font-family:monospace;font-size:11px;">£'+fmt.format(d.price)+'/ea</div></div>';
         html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
         html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:12px;">£'+fmt.format(rev)+'</div></div>';
-        html += '<div style="background:rgba(34,197,94,0.1);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(34,197,94,0.2);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Profit</div><div style="color:#4ade80;font-family:monospace;font-size:12px;font-weight:700;">+£'+fmt.format(rev)+'</div></div>';
+        html += '<div style="background:rgba(251,191,36,0.1);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(251,191,36,0.2);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Profit</div><div style="color:#fbbf24;font-family:monospace;font-size:12px;font-weight:700;">+£'+fmt.format(rev)+'</div></div>';
         html += '</div></div>';
     });
     grid.innerHTML = html;
