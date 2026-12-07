@@ -64,6 +64,7 @@
             <button class="nav-tab" onclick="switchTab('timer')" id="tab-timer">&#9201; Planting Timer</button>
             <button class="nav-tab" onclick="switchTab('breeding')" id="tab-breeding">&#129514; Seed Breeding</button>
             <button class="nav-tab" onclick="switchTab('profit')" id="tab-profit">&#128200; Profitability</button>
+            <button class="nav-tab" onclick="switchTab('seedgrab')" id="tab-seedgrab">&#127793; Seed Grabbing</button>
             <button class="nav-tab" onclick="switchTab('drugs')" id="tab-drugs">&#128138; Other Drugs</button>
         </div>
     </div>
@@ -90,7 +91,7 @@
                         <span style="font-size:1.2em;">&#129514;</span>
                         <div style="font-weight:700;color:white;">Seed Breeding</div>
                     </div>
-                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Select a target strain and batch size to see the full breeding tree, DNA sequences, parent strains, and base seed costs ($1,000 per base seed + $500 lab fee).</p>
+                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Select a target strain and batch size to see the full breeding tree, DNA sequences, parent strains, and base seed costs (£2,786 per 10 seeds from the NPC).</p>
                 </div>
 
                 <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.05);">
@@ -98,7 +99,15 @@
                         <span style="font-size:1.2em;">&#128200;</span>
                         <div style="font-weight:700;color:white;">Profitability</div>
                     </div>
-                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Compare all 13 weed strains by profit, ROI, and cost. Filter by tier, sort by different metrics, and adjust seeds planted and weed per grow to see real-time calculations.</p>
+                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Compare all 13 weed strains by profit, ROI, and cost. Filter by tier, sort by different metrics, and adjust seeds planted and weed per grow to see real-time calculations. Ocean Grown's cost is built from its base seeds (10 Blue Dream + 20 Lemon Haze + 10 Northern Lights).</p>
+                </div>
+
+                <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.05);">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                        <span style="font-size:1.2em;">&#127793;</span>
+                        <div style="font-weight:700;color:white;">Seed Grabbing</div>
+                    </div>
+                    <p style="color:#94a3b8;font-size:0.85em;line-height:1.5;">Track the NPC limit of 10 base seeds per hour for Northern Lights, Blue Dream, and Lemon Haze with live 1-hour cooldown timers, and calculate the full time to gather every base seed needed for a target strain.</p>
                 </div>
 
                 <div style="background:rgba(0,0,0,0.3);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.05);">
@@ -191,6 +200,10 @@
             </div>
         </div>
 
+        <div class="glass-panel rounded-xl p-3 mb-3" style="font-size:10px;color:#94a3b8;">
+            <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Base sell prices</span> &mdash; in-game prices increase and decrease. <span style="color:#fbbf24;font-weight:700;text-transform:uppercase;letter-spacing:1px;">All seed costs are per 10 seeds.</span>
+        </div>
+
         <div class="glass-panel rounded-xl p-3 mb-4" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <span style="font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;">Filter:</span>
             <button onclick="filterProfit('all')" class="profit-filter active" data-filter="all">All</button>
@@ -220,6 +233,32 @@
         <div id="profitGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;"></div>
     </div>
 
+    <div id="section-seedgrab" class="section">
+        <div class="glass-panel rounded-2xl p-4 mb-4">
+            <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#10b981,#0d9488);display:flex;align-items:center;justify-content:center;font-size:20px;">&#127793;</div>
+                <div style="flex:1;min-width:220px;">
+                    <div style="font-weight:700;color:white;font-size:1.1em;">Seed Grabbing</div>
+                    <div style="font-size:0.85em;color:#94a3b8;line-height:1.5;">You can grab <span style="color:#4ade80;font-weight:700;">10 of each base seed per hour</span> (Northern Lights, Blue Dream, Lemon Haze). Hit <span style="color:#4ade80;font-weight:700;">Grabbed 10</span> when you collect a batch to start the 1 hour cooldown. Need more? Each extra 10 seeds takes another hour.</div>
+                </div>
+            </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 mb-4">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+                <div style="flex:1;min-width:200px;">
+                    <label style="display:block;font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;margin-bottom:6px;">Target Strain</label>
+                    <select id="sgTarget" class="glass-input" style="width:100%;padding:10px 16px;border-radius:12px;cursor:pointer;" onchange="renderSeedGrabPlan()"></select>
+                </div>
+                <div style="width:130px;">
+                    <label style="display:block;font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;margin-bottom:6px;">Target Seeds</label>
+                    <input type="number" id="sgQty" value="10" min="1" class="glass-input font-mono" style="width:100%;padding:10px;border-radius:12px;text-align:center;" oninput="renderSeedGrabPlan()">
+                </div>
+            </div>
+            <div id="sgPlanResults" style="margin-top:16px;"></div>
+        </div>
+        <div id="seedgrabGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;"></div>
+    </div>
+
     <div id="section-drugs" class="section">
         <div class="glass-panel rounded-2xl p-4 mb-4">
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
@@ -242,7 +281,123 @@ function switchTab(tab) {
     document.getElementById('section-' + tab).classList.add('active');
     document.getElementById('tab-' + tab).classList.add('active');
     if (tab === 'profit') renderProfitCards();
+    if (tab === 'seedgrab') initSeedGrab();
     if (tab === 'drugs') renderDrugCards();
+}
+
+var SEED_GRAB_STRAINS = ["Northern Lights", "Blue Dream", "Lemon Haze"];
+var SEED_GRAB_LIMIT = 10;
+var SEED_GRAB_COOLDOWN = 60 * 60 * 1000;
+
+var baseSeedRequirements = {
+    "Lemon Haze": { "Lemon Haze": 10 },
+    "Northern Lights": { "Northern Lights": 10 },
+    "Blue Dream": { "Blue Dream": 10 },
+    "Grape Ape": { "Lemon Haze": 10, "Northern Lights": 10 },
+    "Green Crack": { "Northern Lights": 20 },
+    "Purple Kush": { "Blue Dream": 10, "Lemon Haze": 10 },
+    "Blueberry Kush": { "Northern Lights": 10, "Blue Dream": 10 },
+    "Pineapple Express": { "Northern Lights": 10, "Blue Dream": 20, "Lemon Haze": 10 },
+    "Ocean Grow OG": { "Blue Dream": 10, "Lemon Haze": 20, "Northern Lights": 10 },
+    "Strawberry Cough": { "Northern Lights": 30, "Blue Dream": 10 },
+    "Pink Kush": { "Northern Lights": 40, "Blue Dream": 30, "Lemon Haze": 10 },
+    "Cherry Pie": { "Northern Lights": 20, "Blue Dream": 30, "Lemon Haze": 30 },
+    "Cherry Snowman": { "Northern Lights": 60, "Blue Dream": 60, "Lemon Haze": 40 }
+};
+
+function seedGrabKey(name) { return 'hdrp-seedgrab-' + name; }
+function getSeedGrabTime(name) {
+    try { return parseInt(localStorage.getItem(seedGrabKey(name))) || 0; } catch (e) { return 0; }
+}
+function setSeedGrabTime(name, t) {
+    try { if (t) localStorage.setItem(seedGrabKey(name), t); else localStorage.removeItem(seedGrabKey(name)); } catch (e) {}
+}
+function seedGrabbed(name) { setSeedGrabTime(name, Date.now()); updateSeedGrabTimers(); }
+function resetSeedGrab(name) { setSeedGrabTime(name, 0); updateSeedGrabTimers(); }
+function seedGrabId(name) { return name.replace(/\s+/g, '-'); }
+
+function initSeedGrab() {
+    var grid = document.getElementById('seedgrabGrid');
+    if (grid && !grid.dataset.built) {
+        var html = '';
+        SEED_GRAB_STRAINS.forEach(function(name, i) {
+            var id = seedGrabId(name);
+            html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(74,222,128,0.2);background:rgba(15,23,42,0.6);animation-delay:' + (i * 0.05) + 's;">';
+            html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
+            html += '<div style="font-weight:700;color:white;font-size:14px;">' + name + '</div>';
+            html += '<span style="color:#4ade80;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">' + SEED_GRAB_LIMIT + ' / hour</span></div>';
+            html += '<div id="sg-status-' + id + '" style="text-align:center;font-family:monospace;font-size:13px;font-weight:700;padding:12px;border-radius:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);margin-bottom:10px;">Ready to grab ' + SEED_GRAB_LIMIT + ' now</div>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
+            html += '<button onclick="seedGrabbed(\'' + name + '\')" style="padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,#10b981,#0d9488);color:#02040a;font-weight:700;font-size:0.85em;cursor:pointer;">Grabbed ' + SEED_GRAB_LIMIT + '</button>';
+            html += '<button onclick="resetSeedGrab(\'' + name + '\')" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#94a3b8;font-weight:700;font-size:0.85em;cursor:pointer;">Reset</button></div>';
+            html += '</div>';
+        });
+        grid.innerHTML = html;
+        grid.dataset.built = '1';
+    }
+    var sgSel = document.getElementById('sgTarget');
+    if (sgSel && !sgSel.dataset.built) {
+        profitData.forEach(function(d) {
+            var o = document.createElement('option');
+            o.value = d.name;
+            o.textContent = d.name;
+            sgSel.appendChild(o);
+        });
+        sgSel.dataset.built = '1';
+        sgSel.value = 'Cherry Snowman';
+    }
+    renderSeedGrabPlan();
+    updateSeedGrabTimers();
+    if (!window._sgTimer) window._sgTimer = setInterval(updateSeedGrabTimers, 1000);
+}
+
+function renderSeedGrabPlan() {
+    var sel = document.getElementById('sgTarget');
+    var qtyEl = document.getElementById('sgQty');
+    var out = document.getElementById('sgPlanResults');
+    if (!sel || !qtyEl || !out) return;
+    var strain = sel.value;
+    if (!strain) { out.innerHTML = ''; return; }
+    var qty = Math.max(1, parseInt(qtyEl.value) || 10);
+    var req = baseSeedRequirements[strain] || {};
+    var rows = '', totalGrabs = 0, maxHours = 0;
+    SEED_GRAB_STRAINS.forEach(function(base) {
+        var needed = Math.ceil(((req[base] || 0) * qty) / 10);
+        if (needed <= 0) return;
+        var grabs = Math.ceil(needed / SEED_GRAB_LIMIT);
+        totalGrabs += grabs;
+        maxHours = Math.max(maxHours, grabs);
+        rows += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:10px 12px;border:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;gap:8px;">';
+        rows += '<div style="font-size:12px;color:#cbd5e1;font-weight:600;">' + base + '</div>';
+        rows += '<div style="text-align:right;font-size:10px;color:#94a3b8;font-family:monospace;">' + needed + ' seeds<br><span style="color:#fbbf24;font-weight:700;">' + grabs + ' grabs / ' + grabs + 'h</span></div></div>';
+    });
+    if (!rows) rows = '<div style="color:#94a3b8;font-size:12px;">No base seeds needed.</div>';
+    var html = '<div style="font-size:10px;text-transform:uppercase;font-weight:700;color:#94a3b8;letter-spacing:1px;margin-bottom:8px;">Base seeds needed for ' + qty + ' ' + strain + '</div>';
+    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">' + rows + '</div>';
+    html += '<div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">';
+    html += '<div><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;font-weight:700;">Full collection time</div><div style="font-size:9px;color:#64748b;">Grabbing 10 of each base seed per hour, all in parallel</div></div>';
+    html += '<div style="text-align:right;"><div style="color:#4ade80;font-family:monospace;font-size:1.3em;font-weight:700;">' + maxHours + 'h</div><div style="font-size:9px;color:#94a3b8;font-family:monospace;">' + totalGrabs + ' grabs total</div></div></div>';
+    out.innerHTML = html;
+}
+
+function updateSeedGrabTimers() {
+    SEED_GRAB_STRAINS.forEach(function(name) {
+        var el = document.getElementById('sg-status-' + seedGrabId(name));
+        if (!el) return;
+        var last = getSeedGrabTime(name);
+        var remaining = last ? (last + SEED_GRAB_COOLDOWN - Date.now()) : 0;
+        if (remaining <= 0) {
+            el.textContent = 'Ready to grab ' + SEED_GRAB_LIMIT + ' now';
+            el.style.color = '#4ade80';
+            el.style.background = 'rgba(34,197,94,0.1)';
+            el.style.borderColor = 'rgba(34,197,94,0.2)';
+        } else {
+            el.textContent = 'Next ' + SEED_GRAB_LIMIT + ' in ' + Math.floor(remaining / 3600000) + 'h ' + Math.floor((remaining % 3600000) / 60000) + 'm ' + Math.floor((remaining % 60000) / 1000) + 's';
+            el.style.color = '#fbbf24';
+            el.style.background = 'rgba(0,0,0,0.3)';
+            el.style.borderColor = 'rgba(255,255,255,0.05)';
+        }
+    });
 }
 
 function calculateHarvest() {
@@ -268,7 +423,7 @@ function fmtTime(d) { return d.toLocaleString('en-US', {month:'short',day:'numer
 document.getElementById('plantTime').value = new Date().toISOString().slice(0, 16);
 
 var baseStrains = ["Lemon Haze", "Northern Lights", "Blue Dream"];
-var BASE_SEED_COST = 1000, LAB_FEE = 500;
+var BASE_SEED_COST = 2786;
 
 var database = {
     "Grape Ape": { tier:2, p1:"Lemon Haze", p2:"Northern Lights", dna:["C3","D1","B2","A4"] },
@@ -358,7 +513,7 @@ function calculateBreeding() {
         baseEl.appendChild(d);
     });
 
-    var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+    var fmt = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
     steps.forEach(function(step, i){
         var tc = tierColors2[step.tier] || {color:'#cbd5e1',cls:'border-color:rgba(148,163,184,0.3);'};
         var dna = step.dna.map(function(seq,j){
@@ -376,19 +531,19 @@ function calculateBreeding() {
 var BAGS_PER_SEED = 110;
 
 var profitData = [
-    { name:"Lemon Haze", tier:1, cost:10000, pricePerBag:355, weedPerGrow:180 },
-    { name:"Northern Lights", tier:1, cost:10000, pricePerBag:336, weedPerGrow:180 },
-    { name:"Blue Dream", tier:1, cost:10000, pricePerBag:355, weedPerGrow:180 },
-    { name:"Grape Ape", tier:2, cost:25000, pricePerBag:502, weedPerGrow:180 },
-    { name:"Green Crack", tier:2, cost:25000, pricePerBag:430, weedPerGrow:180 },
-    { name:"Purple Kush", tier:2, cost:25000, pricePerBag:480, weedPerGrow:180 },
-    { name:"Blueberry Kush", tier:2, cost:25000, pricePerBag:455, weedPerGrow:180 },
-    { name:"Pineapple Express", tier:3, cost:45000, pricePerBag:612, weedPerGrow:220 },
-    { name:"Ocean Grow OG", tier:3, cost:45000, pricePerBag:670, weedPerGrow:220 },
-    { name:"Strawberry Cough", tier:3, cost:45000, pricePerBag:587, weedPerGrow:220 },
-    { name:"Pink Kush", tier:4, cost:85000, pricePerBag:805, weedPerGrow:240 },
-    { name:"Cherry Pie", tier:4, cost:85000, pricePerBag:867, weedPerGrow:240 },
-    { name:"Cherry Snowman", tier:5, cost:165000, pricePerBag:1025, weedPerGrow:260 }
+    { name:"Lemon Haze", tier:1, cost:2786, pricePerBag:288, weedPerGrow:180, costNote:"10 Lemon Haze seeds" },
+    { name:"Northern Lights", tier:1, cost:2786, pricePerBag:288, weedPerGrow:180, costNote:"10 Northern Lights seeds" },
+    { name:"Blue Dream", tier:1, cost:2786, pricePerBag:288, weedPerGrow:180, costNote:"10 Blue Dream seeds" },
+    { name:"Grape Ape", tier:2, cost:5572, pricePerBag:333, weedPerGrow:180, costNote:"10 Lemon Haze + 10 Northern Lights" },
+    { name:"Green Crack", tier:2, cost:5572, pricePerBag:333, weedPerGrow:180, costNote:"20 Northern Lights" },
+    { name:"Purple Kush", tier:2, cost:5572, pricePerBag:333, weedPerGrow:180, costNote:"10 Blue Dream + 10 Lemon Haze" },
+    { name:"Blueberry Kush", tier:2, cost:5572, pricePerBag:333, weedPerGrow:180, costNote:"10 Northern Lights + 10 Blue Dream" },
+    { name:"Pineapple Express", tier:3, cost:11144, pricePerBag:383, weedPerGrow:220, costNote:"10 Northern Lights + 20 Blue Dream + 10 Lemon Haze" },
+    { name:"Ocean Grow OG", tier:3, cost:11144, pricePerBag:383, weedPerGrow:220, costNote:"10 Blue Dream + 20 Lemon Haze + 10 Northern Lights" },
+    { name:"Strawberry Cough", tier:3, cost:11144, pricePerBag:383, weedPerGrow:220, costNote:"30 Northern Lights + 10 Blue Dream" },
+    { name:"Pink Kush", tier:4, cost:22288, pricePerBag:443, weedPerGrow:240, costNote:"40 Northern Lights + 30 Blue Dream + 10 Lemon Haze" },
+    { name:"Cherry Pie", tier:4, cost:22288, pricePerBag:443, weedPerGrow:240, costNote:"20 Northern Lights + 30 Blue Dream + 30 Lemon Haze" },
+    { name:"Cherry Snowman", tier:5, cost:44576, pricePerBag:508, weedPerGrow:260, costNote:"60 Northern Lights + 60 Blue Dream + 40 Lemon Haze" }
 ];
 
 var currentProfitFilter = 'all';
@@ -445,17 +600,18 @@ function renderProfitCards() {
         html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">';
         html += '<div><div style="font-weight:700;color:white;font-size:14px;margin-bottom:4px;">'+s.name+'</div>';
         html += '<span style="color:'+t.color+';background:'+t.color+'10;border:1px solid '+t.color+'30;font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;">Tier '+s.tier+'</span></div>';
-        html += '<div style="text-align:right;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Cost</div><div style="color:#cbd5e1;font-family:monospace;font-size:13px;">'+fmt.format(s.totalCost)+'</div></div></div>';
+        html += '<div style="text-align:right;"><div style="font-size:9px;color:#64748b;text-transform:uppercase;">Cost</div><div style="color:#cbd5e1;font-family:monospace;font-size:13px;">£'+fmt.format(s.totalCost)+'</div></div></div>';
+        html += '<div style="font-size:9px;color:#64748b;margin:-6px 0 10px;">Base seeds (per 10): <span style="color:#94a3b8;">'+s.costNote+'</span></div>';
         html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;background:rgba(0,0,0,0.3);border-radius:8px;padding:6px 8px;border:1px solid rgba(255,255,255,0.05);">';
         html += '<div style="font-size:8px;color:#64748b;text-transform:uppercase;white-space:nowrap;">Weed:</div>';
         html += '<input type="number" value="'+s.weedPerGrow+'" min="1" onchange="updateWeed(\''+s.name+'\',this.value)" class="font-mono" style="width:50px;background:transparent;color:white;text-align:center;border:none;border-bottom:1px solid #475569;font-size:12px;padding:2px;">';
         html += '<div style="font-size:8px;color:#64748b;white-space:nowrap;">→ '+fmt.format(Math.round(s.weedPerGrow*seeds/10))+' weed → <span style="color:#93c5fd;font-weight:700;">'+s.bags+' bags</span></div></div>';
         html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">';
-        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Price/Bag</div><div style="color:white;font-family:monospace;font-size:13px;">'+fmt.format(s.pricePerBag)+'</div></div>';
-        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:13px;">'+fmt.format(s.revenue)+'</div></div></div>';
+        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Price/Bag</div><div style="color:white;font-family:monospace;font-size:13px;">£'+fmt.format(s.pricePerBag)+'</div></div>';
+        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:13px;">£'+fmt.format(s.revenue)+'</div></div></div>';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;background:'+pb+';border:1px solid '+pbb+'border-radius:8px;padding:8px;">';
         html += '<span style="font-size:9px;color:#94a3b8;text-transform:uppercase;font-weight:700;">Profit</span>';
-        html += '<div style="text-align:right;"><div style="color:'+pc+';font-weight:700;font-family:monospace;font-size:13px;">'+ps+fmt.format(s.profit)+'</div>';
+        html += '<div style="text-align:right;"><div style="color:'+pc+';font-weight:700;font-family:monospace;font-size:13px;">'+ps+'£'+fmt.format(s.profit)+'</div>';
         html += '<div style="font-size:9px;color:'+pc+';font-family:monospace;">'+s.roi+'% ROI</div></div></div></div>';
     });
     grid.innerHTML = html;
@@ -464,11 +620,11 @@ function renderProfitCards() {
     var bestROI = profitData.reduce(function(a,b){return (a.profit/a.totalCost)>(b.profit/b.totalCost)?a:b;});
     var worst = profitData.reduce(function(a,b){return a.profit<b.profit?a:b;});
     document.getElementById('summaryBestProfit').textContent = best.name;
-    document.getElementById('summaryBestProfitVal').textContent = '+'+fmt.format(best.profit);
+    document.getElementById('summaryBestProfitVal').textContent = '+£'+fmt.format(best.profit);
     document.getElementById('summaryBestROI').textContent = bestROI.name;
     document.getElementById('summaryBestROIVal').textContent = ((bestROI.profit/bestROI.totalCost)*100).toFixed(1)+'%';
     document.getElementById('summaryWorst').textContent = worst.name;
-    document.getElementById('summaryWorstVal').textContent = fmt.format(worst.profit);
+    document.getElementById('summaryWorstVal').textContent = '£'+fmt.format(worst.profit);
 }
 
 function updateWeed(name, val) {
@@ -495,8 +651,7 @@ var drugData = [
     { name:"Cocaine Baggy", price:360, emoji:"&#10052;" }
 ];
 
-var ds = document.getElementById('drugSelect');
-drugData.forEach(function(d){ var o=document.createElement('option'); o.value=d.name; o.textContent=d.name+' - $'+d.price; ds.appendChild(o); });
+
 
 function renderDrugCards() {
     var grid = document.getElementById('drugGrid');
@@ -508,10 +663,10 @@ function renderDrugCards() {
         html += '<div class="fade-in glass-panel" style="padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);border-color:rgba(74,222,128,0.2);background:rgba(15,23,42,0.6);animation-delay:'+(i*0.05)+'s;">';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
         html += '<div style="font-weight:700;color:white;font-size:14px;">'+d.name+'</div>';
-        html += '<div style="color:#64748b;font-family:monospace;font-size:11px;">$'+fmt.format(d.price)+'/ea</div></div>';
+        html += '<div style="color:#64748b;font-family:monospace;font-size:11px;">£'+fmt.format(d.price)+'/ea</div></div>';
         html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
-        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:12px;">$'+fmt.format(rev)+'</div></div>';
-        html += '<div style="background:rgba(34,197,94,0.1);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(34,197,94,0.2);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Profit</div><div style="color:#4ade80;font-family:monospace;font-size:12px;font-weight:700;">+$'+fmt.format(rev)+'</div></div>';
+        html += '<div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,0.05);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Revenue</div><div style="color:white;font-family:monospace;font-size:12px;">£'+fmt.format(rev)+'</div></div>';
+        html += '<div style="background:rgba(34,197,94,0.1);border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(34,197,94,0.2);"><div style="font-size:8px;color:#64748b;text-transform:uppercase;margin-bottom:2px;">Profit</div><div style="color:#4ade80;font-family:monospace;font-size:12px;font-weight:700;">+£'+fmt.format(rev)+'</div></div>';
         html += '</div></div>';
     });
     grid.innerHTML = html;
